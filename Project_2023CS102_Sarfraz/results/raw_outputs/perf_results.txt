@@ -1,0 +1,7 @@
+perf stat: not run (perf not available or perf_event_paranoid > 1)
+To get cache-miss data:
+  sudo sysctl kernel.perf_event_paranoid=1
+  perf stat -e cache-references,cache-misses \
+      ./enso_naive_static 10000 0.20 42 4
+  perf stat -e cache-references,cache-misses \
+      ./enso_cache_aligned_dynamic 10000 0.20 42 4 8
